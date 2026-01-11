@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="main.css">
+  <title>Document</title>
+</head>
+
+
+<body>
+
+
+  <h1>La RSS de Mariona</h1>
+
+  <div class="contenedor">
+
+    <div class="columna2">
+      <h2>Noticias Locales</h2>
+      <div id="rss2"></div>
+    </div>
+
+    <div class="columna">
+      <h2>Fotogramas</h2>
+      <div id="rss1"></div>
+    </div>
+
+    <div class="columna2">
+      <h2>Noticias Internacionales</h2>
+      <div id="rss3"></div>
+    </div>
+
+  </div>
+
+
+  <script>
+
+    function cargarRSS(apiUrl, contenedorId) {
+      fetch(apiUrl)  //realiza la petición http
+        .then(res => res.json()) //convierte la respuesta en un objeto json
+        .then(data => {
+          let html = ""; //almacenar el contenido en .json en bloques
+          data.items.slice(0, 10).forEach(item => {
+            const imagenUrl = item.enclosure?.link || item.thumbnail;
+            html += `
+           <div class="noticia">
+              ${imagenUrl ? `<img src="${imagenUrl}" alt="${item.title}" loading="lazy">` : ''}
+             <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+             <p>${item.description}</p>
+             <p><strong>Fecha:</strong> ${item.pubDate}</p>
+           </div>
+         `;
+          });
+          document.getElementById(contenedorId).innerHTML = html;
+        })
+        .catch(err => {
+          document.getElementById(contenedorId).innerHTML = "Error al cargar el feed.";
+          console.error(err);
+        });
+    }
+
+    let rssFotogramas = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://www.fotogramas.es/rss/all.xml");
+    cargarRSS(rssFotogramas, "rss1");
+
+    Promise.all([fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://el3devuit.cat/feed/")),
+    fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://lafurapenedes.cat/feed/"))
+    ])
+      .then(([res1, res2]) => Promise.all([res1.json(), res2.json()]))
+      .then(([data1, data2]) => {
+        let html = "";
+        html += '<div class="fuente-local"><h4>El 3 de Vuit</h4></div>';
+        data1.items.slice(0, 5).forEach(item => {
+          const imagenUrl = item.enclosure?.link || item.thumbnail;
+          html += `
+           <div class="noticia">
+              ${imagenUrl ? `<img src="${imagenUrl}" alt="${item.title}" loading="lazy">` : ''}
+             <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+             <p>${item.description}</p>
+             <p><strong>Fecha:</strong> ${item.pubDate}</p>
+           </div>
+         `;
+        });
+
+        html += '<div class="fuente-local"><h4>La Fura</h4></div>';
+        data2.items.slice(0, 5).forEach(item => {
+          const imagenUrl = item.enclosure?.link || item.thumbnail;
+          html += `
+           <div class="noticia">
+              ${imagenUrl ? `<img src="${imagenUrl}" alt="${item.title}" loading="lazy">` : ''}
+             <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+             <p>${item.description}</p>
+             <p><strong>Fecha:</strong> ${item.pubDate}</p>
+           </div>
+         `; console.log(item);
+        });
+        document.getElementById("rss2").innerHTML = html;
+      })
+      .catch(err => {
+        document.getElementById("rss2").innerHTML = "Error al cargar el feed.";
+        console.error(err);
+      });
+
+    Promise.all([fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada")),
+    fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://www.bbc.co.uk/mundo/temas/internacional/index.xml"))
+    ])
+      .then(([res3, res4]) => Promise.all([res3.json(), res4.json()]))
+      .then(([data3, data4]) => {
+        let html = "";
+        html += '<div class="fuente-internacional"><h4>El País</h4></div>';
+        data3.items.slice(0, 5).forEach(item => {
+          const imagenUrl = item.enclosure?.link || item.thumbnail;
+          html += `
+           <div class="noticia">
+              ${imagenUrl ? `<img src="${imagenUrl}" alt="${item.title}" loading="lazy">` : ''}
+             <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+             <p>${item.description}</p>
+             <p><strong>Fecha:</strong> ${item.pubDate}</p>
+           </div>
+         `;
+        });
+
+        html += '<div class="fuente-internacional"><h4>BBC News</h4></div>';
+        data4.items.slice(0, 5).forEach(item => {
+          const imagenUrl = item.enclosure?.link || item.thumbnail;
+          html += `
+           <div class="noticia">
+              ${imagenUrl ? `<img src="${imagenUrl}" alt="${item.title}" loading="lazy">` : ''}
+             <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+             <p>${item.description}</p>
+             <p><strong>Fecha:</strong> ${item.pubDate}</p>
+           </div>
+         `; console.log(item);
+        });
+        document.getElementById("rss3").innerHTML = html;
+      })
+      .catch(err => {
+        document.getElementById("rss3").innerHTML = "Error al cargar el feed.";
+        console.error(err);
+      });
+
+
+  </script>
+
+
+</body>
+
+</html>

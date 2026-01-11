@@ -1,0 +1,96 @@
+ body {
+   font-family: math, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+   margin: 1.5rem;
+   background: linear-gradient(180deg, #dbdbdb 0%, #505050 100%);
+ }
+
+ .contenedor {
+   display: flex;
+   gap: 1.5rem;
+   height: 100vh;
+ }
+
+ .columna,
+ .columna2 {
+   padding: 0;
+   border: 1px solid #ccc;
+   border-radius: 10px;
+   overflow-y: auto;
+   display: flex;
+   flex-direction: column;
+   box-sizing: border-box;
+   background: white;
+ }
+
+ .columna {
+   flex: 2;
+   font-size: 1.1rem;
+ }
+
+ .columna2 {
+   flex: 1;
+   font-size: 1rem;
+
+ }
+
+ .noticia {
+   margin-bottom: 1.5rem;
+   border-bottom: 1px solid #eee;
+   padding-bottom: 0.5rem;
+   padding: 1rem;
+ }
+
+ h2 {
+   flex-shrink: 0;
+   text-align: center;
+   position: sticky;
+   top: 0;
+   width: 100%;
+   background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+   color: white;
+   padding: 1rem;
+   margin: 0 0 1rem 0;
+   font-weight: bold;
+   font-size: 1.3rem;
+ }
+
+ .columna h2 {
+   width: 100%;
+ }
+
+ .columna2 h2 {
+   align-self: center;
+   flex-shrink: 0;
+   width: 100%;
+ }
+
+ img {
+   width: 100%;
+   aspect-ratio: 16/9;
+   object-fit: cover;
+   object-position: top center;
+   border-radius: 8px;
+   margin-bottom: 0.5rem;
+ }
+
+ .fuente-local {
+   background: linear-gradient(90deg, #71ffec, #4cbdd1);
+   color: white;
+   padding: 0.8rem;
+   text-align: center;
+   margin: 1rem 0 0.5rem 0;
+   border-radius: 8px;
+   font-size: 0.95rem;
+   font-weight: bold;
+ }
+
+ .fuente-internacional {
+   background: linear-gradient(90deg, #007bff, #0056b3);
+   color: white;
+   padding: 0.8rem;
+   text-align: center;
+   margin: 1rem 0 0.5rem 0;
+   border-radius: 8px;
+   font-size: 0.95rem;
+   font-weight: bold;
+ }
